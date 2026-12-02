@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortana // Global News & Cyber Overwatch</title>
+    <style>
+        :root {
+            --bg-color: #0b0f17;
+            --card-bg: rgba(22, 29, 42, 0.75);
+            --border-color: rgba(56, 189, 248, 0.2);
+            --accent-cyan: #38bdf8;
+            --accent-green: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-red: #f87171;
+            --accent-purple: #c084fc;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.1) 0%, transparent 60%);
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0 15px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        header p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            margin-bottom: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .tab-btn {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .feed {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+
+        .badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-critical { background: rgba(248, 113, 113, 0.2); color: var(--accent-red); border: 1px solid var(--accent-red); }
+        .badge-high { background: rgba(251, 191, 36, 0.2); color: var(--accent-amber); border: 1px solid var(--accent-amber); }
+        .badge-moderate { background: rgba(52, 211, 153, 0.2); color: var(--accent-green); border: 1px solid var(--accent-green); }
+
+        .meta {
+            display: flex;
+            gap: 12px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .summary {
+            font-size: 0.85rem;
+            color: #d1d5db;
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .directive {
+            background: rgba(15, 23, 42, 0.7);
+            border-left: 3px solid var(--accent-cyan);
+            padding: 8px 10px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.78rem;
+            color: var(--accent-cyan);
+        }
+
+        .directive-label {
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            padding: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌐 CORTANA // OVERWATCH</h1>
+        <p>Cybersecurity, US Politics & Global Strategic Intelligence Feed</p>
+    </header>
+
+    <div class="status-bar">
+        <div class="status-item">
+            <div class="dot"></div>
+            <span>Swarm Defense Active</span>
+        </div>
+        <div class="status-item">
+            <span>Vectors: <b>Cyber | US | Global</b></span>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search CVEs, geopolitical events, Fed policy..." oninput="filterFeed()">
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="setTab('all', this)">All Vectors</button>
+            <button class="tab-btn" onclick="setTab('cybersecurity', this)">🛡️ Cybersecurity</button>
+            <button class="tab-btn" onclick="setTab('us_news', this)">🇺🇸 US News & Fed</button>
+            <button class="tab-btn" onclick="setTab('global_news', this)">🌍 Global Geopolitics</button>
+        </div>
+    </div>
+
+    <div class="feed" id="feedContainer">
+        <!-- Rendered via JS -->
+    </div>
+
+    <footer>
+        Synthesized autonomously by Cortana for Operator Michael Obiero
+    </footer>
+
+    <script>
+        const intelligenceData = [
+            {
+                id: "CYBER-2026-0912",
+                category: "cybersecurity",
+                title: "Critical Zero-Day In Linux Kernel eBPF Subsystem Discovered",
+                source: "CISA / Threat Intel Wire",
+                timestamp: "2026-12-02 08:30 UTC",
+                severity: "CRITICAL",
+                summary: "Privilege escalation vulnerability in eBPF JIT compiler allows unprivileged local users to achieve kernel memory write capability. Active exploitation observed in targeted cloud infrastructure.",
+                directive: "Deploy Linux kernel patch 6.12.4-arch or apply sysctl mitigations disabling unprivileged eBPF."
+            },
+            {
+                id: "US-FED-2026-1104",
+                category: "us_news",
+                title: "US Federal Reserve Signals Data-Dependent Stance Amid Sticky Services Inflation",
+                source: "Wall Street Journal / Bloomberg",
+                timestamp: "2026-12-02 07:15 UTC",
+                severity: "HIGH",
+                summary: "FOMC officials signal potential pause on interest rate adjustments as non-farm payroll numbers show sustained labor tightness while core PCE inflation holds steady at 2.6%.",
+                directive: "Monitor USD index volatility and foreign currency hedging thresholds."
+            },
+            {
+                id: "US-POL-2026-1105",
+                category: "us_news",
+                title: "US Congress Advances Bipartisan AI Safety & Semiconductor Supply Chain Act",
+                source: "Reuters / Capitol Hill Wire",
+                timestamp: "2026-12-02 06:45 UTC",
+                severity: "MODERATE",
+                summary: "New federal legislation mandates strict export controls on advanced AI accelerator chips while funding domestic semiconductor foundry expansion in Arizona and Texas.",
+                directive: "Evaluate AI hardware compute availability and cloud provider pricing models."
+            },
+            {
+                id: "GLOBAL-GEO-2026-4401",
+                category: "global_news",
+                title: "European Union Expands Critical Raw Materials Procurement Alliance",
+                source: "Financial Times / EU Commission",
+                timestamp: "2026-12-02 05:20 UTC",
+                severity: "HIGH",
+                summary: "EU Commission ratifies bilateral critical mineral partnerships with African and South American nations to secure supply lines for lithium, cobalt, and rare earth magnets.",
+                directive: "Track mining equity valuations and trade corridor logistics."
+            },
+            {
+                id: "CYBER-2026-0915",
+                category: "cybersecurity",
+                title: "PostgreSQL & Supabase Authorization Token Misconfiguration Vector Identified",
+                source: "Github Security Advisory / NVD",
+                timestamp: "2026-12-02 04:10 UTC",
+                severity: "HIGH",
+                summary: "Improper JWT validation in specific custom middleware implementations allows authorization bypass for REST endpoints. CVE-2026-8819 issued.",
+                directive: "Audit JWT signature verification routines across all microservices and API gateways."
+            },
+            {
+                id: "GLOBAL-ECON-2026-3021",
+                category: "global_news",
+                title: "Global Maritime Supply Chain Rates Stabilize as Red Sea Transit Protocols Adapt",
+                source: "Drewry World Container Index / Lloyd's List",
+                timestamp: "2026-12-02 03:00 UTC",
+                severity: "MODERATE",
+                summary: "Container freight rates show modest 1.4% decrease as commercial shipping fleets optimize rerouted Cape of Good Hope lanes and Port of Mombasa throughput improves.",
+                directive: "Audit regional import delivery schedules and inventory buffers."
+            }
+        ];
+
+        let activeTab = 'all';
+
+        function renderFeed() {
+            const container = document.getElementById('feedContainer');
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            container.innerHTML = '';
+
+            const filtered = intelligenceData.filter(item => {
+                const matchTab = (activeTab === 'all' || item.category === activeTab);
+                const matchSearch = item.title.toLowerCase().includes(searchVal) || 
+                                    item.summary.toLowerCase().includes(searchVal) || 
+                                    item.id.toLowerCase().includes(searchVal);
+                return matchTab && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding: 40px; color: var(--text-muted); font-size:0.85rem;">No matching intelligence vectors found.</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                const sevClass = item.severity === 'CRITICAL' ? 'badge-critical' : (item.severity === 'HIGH' ? 'badge-high' : 'badge-moderate');
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-title">${item.title}</div>
+                        <div class="badge ${sevClass}">${item.severity}</div>
+                    </div>
+                    <div class="meta">
+                        <span>🏷️ ${item.category.toUpperCase().replace('_', ' ')}</span>
+                        <span>📍 ${item.source}</span>
+                        <span>🕒 ${item.timestamp}</span>
+                    </div>
+                    <div class="summary">${item.summary}</div>
+                    <div class="directive">
+                        <span class="directive-label">⚡ DIRECTIVE:</span> ${item.directive}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function setTab(tab, btn) {
+            activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderFeed();
+        }
+
+        function filterFeed() {
+            renderFeed();
+        }
+
+        // Initial Render
+        renderFeed();
+    </script>
+</body>
+</html>
